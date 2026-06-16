@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Lolitii 🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:     #e8647a;
+      --blush:    #f7b8c4;
+      --deep:     #c0334d;
+      --cream:    #fff5f7;
+      --soft:     #fde8ee;
+      --text:     #5a1a2a;
+      --light:    #f9d0da;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── FLOATING PETALS ── */
+    .petals-bg {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 60px 24px 40px;
+      background: radial-gradient(ellipse at 50% 0%, #fce4ec 0%, var(--cream) 70%);
+    }
+
+    .hero-sparkle {
+      font-size: 2rem;
+      letter-spacing: 8px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .8; }
+      50%       { transform: scale(1.15); opacity: 1; }
+    }
+
+    .hero-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: .85rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin: 18px 0 8px;
+    }
+
+    .hero-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-weight: 700;
+      color: var(--deep);
+      line-height: 1;
+      text-shadow: 0 4px 20px rgba(192,51,77,.15);
+      animation: nameIn 1.2s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes nameIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      color: var(--rose);
+      margin-top: 14px;
+      animation: nameIn 1.4s .2s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .scroll-hint {
+      margin-top: 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: .75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--blush);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+    .scroll-hint span { font-size: 1.4rem; }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      position: relative; z-index: 1;
+      padding: 70px 24px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, var(--cream) 0%, #fce4ec 100%);
+    }
+
+    .video-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3vw, 1.4rem);
+      color: var(--deep);
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+      position: relative;
+      padding: 0 20px;
+    }
+    .video-quote::before,
+    .video-quote::after {
+      content: '"';
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      color: var(--blush);
+      line-height: 0;
+      position: absolute;
+      opacity: 0.6;
+    }
+    .video-quote::before { top: 18px; left: -4px; }
+    .video-quote::after  { bottom: -10px; right: -4px; }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 9/16;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 50px rgba(192,51,77,.2);
+      background: var(--soft);
+      position: relative;
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%; height: 100%;
+      display: block;
+      border: none;
+      object-fit: cover;
+    }
+
+    /* placeholder when no video yet */
+    .video-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--soft), var(--light));
+      color: var(--rose);
+    }
+    .video-placeholder .vp-icon { font-size: 3.5rem; opacity: .5; }
+    .video-placeholder p {
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: .7;
+    }
+
+    /* ── PHOTOS ── */
+    .section {
+      position: relative; z-index: 1;
+      padding: 70px 24px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--deep);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--soft);
+      box-shadow: 0 8px 30px rgba(192,51,77,.12);
+      transition: transform .35s ease, box-shadow .35s ease;
+      cursor: pointer;
+    }
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(192,51,77,.22);
+    }
+    .photo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .photo-card:hover img { transform: scale(1.06); }
+
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--soft), var(--light));
+      color: var(--rose);
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .photo-placeholder .ph-icon { font-size: 2.8rem; opacity: .5; }
+    .photo-placeholder .ph-num  { font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: var(--deep); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(90,26,42,.85);
+      backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+      animation: zoomIn .3s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(.85); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .lb-close {
+      position: absolute; top: 20px; right: 28px;
+      font-size: 2.2rem; color: #fff; cursor: pointer;
+      line-height: 1; opacity: .8;
+    }
+    .lb-close:hover { opacity: 1; }
+
+    /* ── MESSAGE ── */
+    .message-section {
+      position: relative; z-index: 1;
+      padding: 80px 24px;
+      background: linear-gradient(135deg, #fce4ec 0%, #fff5f7 60%);
+    }
+
+    .envelope {
+      max-width: 680px; margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 12px 50px rgba(192,51,77,.14);
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, var(--blush), var(--deep), var(--blush));
+    }
+
+    .envelope-deco {
+      text-align: center; font-size: 2.4rem; margin-bottom: 28px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .message-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      line-height: 1.9;
+      color: var(--text);
+      text-align: center;
+    }
+    .message-text em {
+      font-style: italic; color: var(--deep);
+    }
+
+    .message-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--rose);
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 40px 24px;
+      font-size: .8rem;
+      color: var(--blush);
+      letter-spacing: 2px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .envelope { padding: 40px 24px; }
+      .photos-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-bg" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sparkle">🌸 💕 🌸</div>
+  <p class="hero-label">Happy Birthday</p>
+  <h1 class="hero-name">Lolitii</h1>
+  <p class="hero-sub">Today the world is a little more beautiful because of you ✨</p>
+  <div class="scroll-hint">
+    <span>↓</span>
+    scroll
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <p class="video-quote">
+    In that moment, I felt the whole world go quiet (and I was with you)
+  </p>
+  <div class="video-wrapper">
+    <!--
+      ════════════════════════════════════════════════════
+      HOW TO ADD YOUR VIDEO 🎬
+      ════════════════════════════════════════════════════
+
+      Option A — Local video file:
+        Replace the placeholder div below with:
+        <video controls autoplay muted loop>
+          <source src="your-video.mp4" type="video/mp4" />
+        </video>
+
+      Option B — YouTube:
+        Replace the placeholder div below with:
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+                allowfullscreen allow="autoplay"></iframe>
+
+      Option C — Google Drive / other link:
+        Use a direct embeddable link as the src.
+      ════════════════════════════════════════════════════
+    -->
+      <video controls autoplay muted loop>
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+    <div class="video-placeholder">
+      <span class="vp-icon">🎬</span>
+      <p>Add your video here</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="section">
+  <h2 class="section-title">💗 My Favourite Moments With You</h2>
+  <div class="photos-grid" id="photosGrid">
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo1.jpg" alt="Photo 1" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(1)" />
+    </div>
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo2.jpg" alt="Photo 2" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(2)" />
+    </div>
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo3.jpg" alt="Photo 3" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(3)" />
+    </div>
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo4.jpg" alt="Photo 4" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(4)" />
+    </div>
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo5.jpg" alt="Photo 5" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(5)" />
+    </div>
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo6.jpg" alt="Photo 6" onerror="this.style.display='none';this.parentElement.innerHTML=placeholderHTML(6)" />
+    </div>
+
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section">
+  <div class="envelope">
+    <div class="envelope-deco">💌</div>
+    <p class="message-text">
+      Happy Birthday, <em>ya hob omry</em> — <br/>
+      On your special day, I just want you to know how incredibly happy
+      you make everything around you. Your smile is one of those rare things
+      that can turn the most ordinary moment into something beautiful.<br/><br/>
+      You deserve all the love, laughter, and magic this world has to offer —
+      and then some. I'm so grateful to have you in my life.<br/><br/>
+      <em>Here's to you. Today and always. 🌹</em>
+    </p>
+    <p class="message-sign">— with all my love 💕</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made with Love just for My Soulmate &nbsp;·&nbsp; Happy Birthday 🎀
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lb-close" onclick="closeLightbox()">✕</span>
+  <img id="lbImg" src="" alt=""/>
+</div>
+
+<script>
+  /* ── PETALS ── */
+  const emojis = ['🌸','💕','🌹','✨','💗','🌷','💖'];
+  const bg = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left     = Math.random() * 100 + 'vw';
+    el.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration  = (6 + Math.random() * 10) + 's';
+    el.style.animationDelay     = (Math.random() * 10) + 's';
+    bg.appendChild(el);
+  }
+
+  /* ── PLACEHOLDER ── */
+  function placeholderHTML(n) {
+    return `<div class="photo-placeholder">
+      <span class="ph-icon">📸</span>
+      <span class="ph-num">Photo ${n}</span>
+      <span>Add your image here</span>
+    </div>`;
+  }
+
+  /* ── LIGHTBOX ── */
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    if (!img) return;
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
